@@ -1,0 +1,107 @@
+/* 전체 페이지 */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+/* 각 화면 기본 설정 */
+main {
+    text-align: center;
+    padding-top: 200px;
+}
+
+
+/* 제목 */
+h1 {
+    font-size: 48px;
+}
+
+
+/* 일반 문장 */
+p {
+    font-size: 20px;
+}
+
+
+/* 버튼 */
+button {
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+/* 처음에는 숨겨둘 화면 */
+#planPage {
+    display: none;
+}
+
+#itineraryPage {
+    display: none;
+}
+
+#budgetPage {
+    display: none;
+}
+
+
+/* DAY별 일정 영역 */
+#itinerary > div {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+
+/* 일정 입력칸 */
+#itinerary input {
+    margin: 5px;
+    padding: 8px;
+}
+
+
+/* 일정 버튼 */
+#itinerary button {
+    margin: 5px;
+    padding: 8px 12px;
+}
+
+
+/* 저장된 일정 영역 */
+#savedItinerary {
+    margin-top: 30px;
+}
+
+
+/* 저장된 DAY 제목 */
+#savedItinerary h3 {
+    margin-top: 25px;
+}
+
+
+/* 저장된 일정 */
+#savedItinerary p {
+    font-size: 16px;
+    margin: 8px;
+}
+
+
+/* 추가 비용 한 줄 */
+#extraCosts > div {
+    margin: 10px;
+}
+
+
+/* 추가 비용 입력칸 */
+#extraCosts input {
+    margin: 5px;
+    padding: 8px;
+}
+
+
+/* 추가 비용 삭제 버튼 */
+#extraCosts button {
+    margin: 5px;
+    padding: 8px 12px;
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trip Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 시작 화면 -->
+    <main id="homePage">
+        <h1>✈️ Trip Planner</h1>
+
+        <p>나만의 여행을 계획해보세요.</p>
+
+        <button id="startButton">여행 계획 시작하기</button>
+    </main>
+
+
+    <!-- 여행 기본 정보 입력 화면 -->
+    <main id="planPage">
+
+        <h2>여행 계획 만들기</h2>
+
+        <p>어디로 여행을 가고 싶나요?</p>
+
+        <input
+            type="text"
+            id="destination"
+            placeholder="예: 파리"
+        >
+
+        <p>언제 여행을 가나요?</p>
+
+        <input type="date" id="startDate">
+        <input type="date" id="endDate">
+
+        <button id="nextButton">다음</button>
+
+        <p id="result"></p>
+
+    </main>
+
+
+    <!-- 여행 일정 화면 -->
+    <main id="itineraryPage">
+
+        <h2>여행 일정</h2>
+
+        <!-- DAY별 일정이 들어가는 공간 -->
+        <div id="itinerary"></div>
+
+        <button id="saveItineraryButton">
+            일정 저장하기
+        </button>
+
+        <!-- 저장된 일정이 표시되는 공간 -->
+        <div id="savedItinerary"></div>
+
+        <button id="goToBudgetButton">
+            예산 계산하기
+        </button>
+
+    </main>
+
+
+    <!-- 예산 화면 -->
+    <main id="budgetPage">
+
+        <h2>여행 예산</h2>
+
+        <p>숙박비</p>
+        <input
+            type="number"
+            id="hotelCost"
+            placeholder="원"
+        >
+
+        <p>교통비</p>
+        <input
+            type="number"
+            id="transportCost"
+            placeholder="원"
+        >
+
+        <p>식비</p>
+        <input
+            type="number"
+            id="foodCost"
+            placeholder="원"
+        >
+
+        <p>관광/쇼핑비</p>
+        <input
+            type="number"
+            id="etcCost"
+            placeholder="원"
+        >
+
+
+        <!-- 사용자가 직접 추가하는 비용 -->
+        <div id="extraCosts"></div>
+
+        <button id="addCostButton">
+            + 비용 항목 추가
+        </button>
+
+
+        <!-- 여행 인원 -->
+        <p>여행 인원</p>
+
+        <input
+            type="number"
+            id="peopleCount"
+            placeholder="명"
+            min="1"
+        >
+
+
+        <!-- 예산 계산 -->
+        <button id="calculateBudgetButton">
+            총 예산 계산하기
+        </button>
+
+        <p id="budgetResult"></p>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
