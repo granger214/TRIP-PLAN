@@ -1,139 +1,303 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Trip Planner</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIP PLAN | 나만의 여행을 설계하다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <header class="topbar">
+    <button class="brand" id="logoButton">TRIP<span>PLAN.</span></button>
+    <nav>
+      <button class="nav-button" id="navHome">홈</button>
+      <button class="nav-button" id="navSaved">저장한 여행</button>
+      <button class="nav-button" id="navStyle">여행 스타일 테스트</button>
+    </nav>
+  </header>
 
-    <!-- 시작 화면 -->
-    <main id="homePage">
-        <h1>✈️ Trip Planner</h1>
+  <main>
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+          <h1>여행을 계획하는<br>가장 설레는 방법.</h1>
+          <p>어디로 떠날지부터 무엇을 할지까지,<br>나만의 여행을 만들어 보세요.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="startButton">여행 계획 시작하기 ↗</button>
+            <button class="secondary-button" id="styleTestButton">나의 여행 스타일 알아보기</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-photo">
+            <div class="photo-label">EXPLORE THE WORLD</div>
+          </div>
+          <div class="floating-note">✈ 다음 여행은 어디로?</div>
+        </div>
+      </div>
 
-        <p>나만의 여행을 계획해보세요.</p>
+      <div class="home-section">
+        <div>
+          <span class="eyebrow">PLAN YOUR TRIP</span>
+          <h2>여행의 모든 순간을 한곳에서</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">🗓️</span>
+            <h3>나만의 일정</h3>
+            <p>날짜별로 여행 일정을 정리하고 관리해요.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">💰</span>
+            <h3>여행 예산</h3>
+            <p>여행 기간과 스타일에 맞춰 예상 비용을 확인해요.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">🧭</span>
+            <h3>여행 스타일</h3>
+            <p>나에게 어울리는 여행 유형을 알아봐요.</p>
+          </article>
+        </div>
+      </div>
 
-        <button id="startButton">여행 계획 시작하기</button>
-    </main>
+      <div class="saved-preview">
+        <div>
+          <span class="eyebrow">MY TRAVEL ARCHIVE</span>
+          <h2>나의 여행 기록</h2>
+          <p>저장해 둔 여행 계획과 여행 스타일 결과를 확인해 보세요.</p>
+        </div>
+        <button class="secondary-button" id="homeSavedButton">저장된 일정 & 결과 보기 →</button>
+      </div>
+    </section>
 
+    <section id="planPage" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">STEP 01 · TRIP INFORMATION</span>
+        <h1>어디로 떠나볼까요?</h1>
+        <p>여행의 기본 정보를 입력해 주세요.</p>
+      </div>
+      <div class="panel form-panel">
+        <label for="destination">여행지</label>
+        <input id="destination" list="destinationOptions" placeholder="예: 파리, 도쿄, 바르셀로나, 세부">
+        <datalist id="destinationOptions">
+          <option value="프랑스 파리"><option value="프랑스 니스"><option value="프랑스 리옹">
+          <option value="영국 런던"><option value="영국 에든버러"><option value="이탈리아 로마"><option value="이탈리아 피렌체"><option value="이탈리아 베네치아"><option value="이탈리아 밀라노">
+          <option value="스페인 바르셀로나"><option value="스페인 마드리드"><option value="스페인 세비야"><option value="독일 베를린"><option value="독일 뮌헨"><option value="독일 프랑크푸르트">
+          <option value="체코 프라하"><option value="오스트리아 빈"><option value="오스트리아 잘츠부르크"><option value="스위스 취리히"><option value="스위스 인터라켄"><option value="네덜란드 암스테르담"><option value="포르투갈 리스본"><option value="포르투갈 포르투"><option value="그리스 아테네"><option value="그리스 산토리니">
+          <option value="일본 도쿄"><option value="일본 오사카"><option value="일본 교토"><option value="일본 후쿠오카"><option value="일본 삿포로"><option value="중국 상하이"><option value="중국 베이징"><option value="대만 타이베이"><option value="홍콩"><option value="마카오"><option value="한국 서울"><option value="한국 부산"><option value="한국 제주">
+          <option value="베트남 다낭"><option value="베트남 하노이"><option value="베트남 호치민"><option value="필리핀 세부"><option value="필리핀 보라카이"><option value="필리핀 마닐라"><option value="태국 방콕"><option value="태국 치앙마이"><option value="태국 푸켓"><option value="싱가포르"><option value="말레이시아 쿠알라룸푸르"><option value="말레이시아 코타키나발루"><option value="인도네시아 발리">
+          <option value="미국 뉴욕"><option value="미국 로스앤젤레스"><option value="미국 샌프란시스코"><option value="미국 시카고"><option value="미국 라스베이거스"><option value="캐나다 밴쿠버"><option value="캐나다 토론토"><option value="캐나다 몬트리올"><option value="멕시코 멕시코시티"><option value="멕시코 칸쿤">
+          <option value="호주 시드니"><option value="호주 멜버른"><option value="호주 브리즈번"><option value="뉴질랜드 오클랜드"><option value="뉴질랜드 퀸스타운"><option value="몽골 울란바토르">
+        </datalist>
 
-    <!-- 여행 기본 정보 입력 화면 -->
-    <main id="planPage">
+        <div id="packageNotice" class="package-notice hidden">
+          <h3>🐎 몽골 여행은 패키지도 확인해 보세요!</h3>
+          <p>몽골은 여행지 사이의 거리가 멀고 이동·숙박·현지 가이드 준비가 필요할 수 있어 패키지 상품을 함께 비교하면 편리해요. 자유여행이 불가능하다는 뜻은 아니에요.</p>
+          <div class="package-links">
+            <a href="https://www.juulchin.com/" target="_blank" rel="noopener">Juulchin</a>
+            <a href="https://www.amicusmongolia.com/" target="_blank" rel="noopener">Amicus Mongolia</a>
+            <a href="https://www.skytoursmongolia.com/" target="_blank" rel="noopener">Sky Tours Mongolia</a>
+            <a href="https://www.travelgobimongolia.com/mongolia-full-packages/" target="_blank" rel="noopener">Travel Gobi</a>
+          </div>
+        </div>
 
-        <h2>여행 계획 만들기</h2>
+        <div class="two-columns">
+          <div>
+            <label for="startDate">출발일</label>
+            <input type="date" id="startDate">
+          </div>
+          <div>
+            <label for="endDate">도착일</label>
+            <input type="date" id="endDate">
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="secondary-button" data-home>← 홈으로</button>
+          <button class="primary-button" id="nextButton">다음 단계 →</button>
+        </div>
+      </div>
+    </section>
 
-        <p>어디로 여행을 가고 싶나요?</p>
+    <section id="itineraryPage" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">STEP 02 · ITINERARY</span>
+        <h1>나만의 여행 일정</h1>
+        <p id="tripSummary"></p>
+      </div>
+      <div class="panel">
+        <div class="choice-tabs">
+          <button class="choice-button active" id="manualModeButton">직접 일정 작성</button>
+          <button class="choice-button" id="recommendModeButton">일정 추천 받기</button>
+        </div>
+        <div id="manualMode"><div id="itinerary"></div></div>
+        <div id="recommendMode" class="hidden">
+          <h3>어떤 일정이 필요하세요?</h3>
+          <p class="muted">추천 일정은 참고용 예시이며, 여행지와 취향에 맞게 수정할 수 있어요.</p>
+          <div class="recommend-options">
+            <label class="radio-card">
+              <input type="radio" name="recommendScope" value="all" checked>
+              <span><strong>전체 일정 추천</strong><small>여행 기간의 모든 날짜를 채워요.</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="recommendScope" value="selected">
+              <span><strong>선택한 날짜만 추천</strong><small>원하는 날짜만 골라 일정을 추가해요.</small></span>
+            </label>
+          </div>
+          <div id="recommendDays" class="recommend-days"></div>
+          <button class="primary-button" id="generateRecommendationButton">추천 일정 만들기</button>
+        </div>
+        <div class="button-row">
+          <button class="secondary-button" id="itineraryBackButton">← 이전</button>
+          <button class="primary-button" id="saveItineraryButton">일정 저장하기</button>
+          <button class="primary-button" id="goToBudgetButton">예산 확인 →</button>
+        </div>
+      </div>
+    </section>
 
-        <input
-            type="text"
-            id="destination"
-            placeholder="예: 파리"
-        >
+    <section id="budgetPage" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">STEP 03 · TRAVEL BUDGET</span>
+        <h1>여행 예산을 계산해요</h1>
+        <p id="budgetTripSummary"></p>
+      </div>
+      <div class="panel">
+        <div class="estimate-banner">
+          <div>
+            <span class="eyebrow">PERSONALIZED ESTIMATE</span>
+            <h3>여행 스타일에 맞춘 예상 예산</h3>
+            <p id="estimateDescription">여행지와 여행 기간을 바탕으로 예상 비용을 계산해요.</p>
+          </div>
+          <button class="secondary-button" id="estimateButton">예상 비용 불러오기</button>
+        </div>
+        <p class="muted">예상 금액은 참고용이며 실시간 항공권·숙박 가격이 아닙니다. 실제 예약 전 가격을 확인하고 직접 수정해 주세요.</p>
+        <p class="muted">항공권·교통비·식비·관광비는 1인 기준 금액을 입력해 주세요. 숙박비는 전체 객실 합계, 추가 지출은 여행 전체 합계로 입력합니다.</p>
 
-        <p>언제 여행을 가나요?</p>
+        <div class="budget-grid">
+          <div class="budget-item">
+            <label for="flightCost">항공권 (1인 기준 원)</label>
+            <input type="number" id="flightCost" min="0" value="0">
+            <small>정보 찾기: <a id="flightSkyLink" href="https://www.skyscanner.co.kr/" target="_blank" rel="noopener">스카이스캐너</a> · <a id="flightTripLink" href="https://kr.trip.com/flights/" target="_blank" rel="noopener">트립닷컴</a></small>
+          </div>
+          <div class="budget-item">
+            <label for="hotelCost">숙박비 (전체 객실 합계 원)</label>
+            <input type="number" id="hotelCost" min="0" value="0">
+            <small>정보 찾기: <a id="hotelTripLink" href="https://kr.trip.com/hotels/" target="_blank" rel="noopener">트립닷컴</a> · <a id="hotelAirbnbLink" href="https://www.airbnb.co.kr/" target="_blank" rel="noopener">에어비앤비</a></small>
+          </div>
+          <div class="budget-item">
+            <label for="transportCost">교통비 (1인 기준 원)</label>
+            <input type="number" id="transportCost" min="0" value="0">
+            <small>정보 찾기: <a id="transportInfoLink" href="https://www.google.com/search?q=local+public+transport" target="_blank" rel="noopener">현지 교통 정보</a></small>
+          </div>
+          <div class="budget-item">
+            <label for="foodCost">식비 (1인 기준 원)</label>
+            <input type="number" id="foodCost" min="0" value="0">
+            <small>정보 찾기: <a id="foodInfoLink" href="https://www.google.com/search?q=local+restaurants+food" target="_blank" rel="noopener">현지 맛집·메뉴 정보</a></small>
+          </div>
+          <div class="budget-item">
+            <label for="etcCost">관광·체험비 (1인 기준 원)</label>
+            <input type="number" id="etcCost" min="0" value="0">
+            <small>정보 찾기: <a id="attractionInfoLink" href="https://www.google.com/search?q=official+attraction+tickets" target="_blank" rel="noopener">공식 관광지 사이트</a></small>
+          </div>
+        </div>
 
-        <input type="date" id="startDate">
-        <input type="date" id="endDate">
+        <p id="budgetBasis" class="estimate-basis">예산 산출 기준이 여기에 표시됩니다.</p>
+        <div class="extra-area">
+          <h3>추가 지출</h3>
+          <div id="extraCosts"></div>
+          <button class="text-button" id="addCostButton">＋ 항목 추가</button>
+        </div>
+        <div class="people-row">
+          <label for="peopleCount">여행 인원</label>
+          <input type="number" id="peopleCount" min="1" value="1">
+        </div>
+        <div class="budget-result">
+          <span>예상 총액</span>
+          <strong id="budgetResult">0원</strong>
+          <span id="perPersonResult">1인당 0원</span>
+        </div>
+        <div class="button-row">
+          <button class="secondary-button" id="budgetBackButton">← 이전</button>
+          <button class="primary-button" id="calculateBudgetButton">예산 계산하기</button>
+          <button class="primary-button" id="saveTripButton">여행 계획 저장하기</button>
+        </div>
+      </div>
+    </section>
 
-        <button id="nextButton">다음</button>
+    <section id="styleTestPage" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">FIND YOUR TRAVEL DNA</span>
+        <h1>나의 여행 스타일은?</h1>
+        <p>정답은 없어요. 평소 여행을 떠올리며 골라보세요.</p>
+      </div>
+      <div class="panel quiz-panel">
+        <div class="progress-info"><span id="progressText">QUESTION 1 / 8</span><span id="progressPercent">12%</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <h2 id="questionText"></h2>
+        <p class="muted" id="selectionGuide">가장 마음에 드는 답을 최대 2개 골라주세요.</p>
+        <div id="answerOptions" class="answer-options"></div>
+        <p id="selectionMessage" class="selection-message"></p>
+        <div class="button-row">
+          <button class="secondary-button" id="cancelTestButton">나가기</button>
+          <button class="secondary-button" id="previousQuestionButton">← 이전</button>
+          <button class="primary-button" id="nextQuestionButton">다음 →</button>
+        </div>
+      </div>
+    </section>
 
-        <p id="result"></p>
+    <section id="styleResultPage" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR TRAVEL PERSONALITY</span>
+        <h1>당신의 여행 스타일을 찾았어요.</h1>
+      </div>
+      <div class="result-card">
+        <div id="personalityEmoji" class="result-emoji">🧭</div>
+        <span class="eyebrow">YOUR TYPE</span>
+        <h2 id="personalityName"></h2>
+        <h3 id="personalityTagline"></h3>
+        <p id="personalityDescription"></p>
+        <div class="traits-grid">
+          <div><span>계획 스타일</span><strong id="planningTrait"></strong></div>
+          <div><span>소비 스타일</span><strong id="spendingTrait"></strong></div>
+          <div><span>여행 목적</span><strong id="purposeTrait"></strong></div>
+          <div><span>이동 방식</span><strong id="transportTrait"></strong></div>
+        </div>
+        <div id="compatibilitySection" class="compatibility-section">
+          <h3>함께 여행하면 잘 맞을 유형</h3>
+          <p class="muted">서로의 차이를 조율하면 더 즐거운 여행이 될 수 있어요.</p>
+          <div id="compatibilityGrid" class="compatibility-grid"></div>
+        </div>
+        <div class="button-row">
+          <button class="secondary-button" id="resultToHomeButton">홈으로</button>
+          <button class="secondary-button" id="retryTestButton">다시 테스트</button>
+          <button class="primary-button" id="saveStyleResultButton">결과 저장하기</button>
+        </div>
+      </div>
+    </section>
 
-    </main>
+    <section id="savedPage" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">MY TRAVEL ARCHIVE</span>
+        <h1>저장된 여행 기록</h1>
+        <p>내가 계획한 여행과 여행 스타일 결과를 모아볼 수 있어요.</p>
+      </div>
+      <div class="saved-heading">
+        <h2>여행 계획</h2>
+        <button class="danger-button" id="clearAllButton">전체 삭제</button>
+      </div>
+      <div id="savedTrips" class="saved-grid"></div>
+      <div class="saved-heading"><h2>여행 스타일 결과</h2></div>
+      <div id="savedStyles" class="saved-grid"></div>
+      <button class="secondary-button" data-home>← 홈으로</button>
+    </section>
+  </main>
 
-
-    <!-- 여행 일정 화면 -->
-    <main id="itineraryPage">
-
-        <h2>여행 일정</h2>
-
-        <!-- DAY별 일정이 들어가는 공간 -->
-        <div id="itinerary"></div>
-
-        <button id="saveItineraryButton">
-            일정 저장하기
-        </button>
-
-        <!-- 저장된 일정이 표시되는 공간 -->
-        <div id="savedItinerary"></div>
-
-        <button id="goToBudgetButton">
-            예산 계산하기
-        </button>
-
-    </main>
-
-
-    <!-- 예산 화면 -->
-    <main id="budgetPage">
-
-        <h2>여행 예산</h2>
-
-        <p>숙박비</p>
-        <input
-            type="number"
-            id="hotelCost"
-            placeholder="원"
-        >
-
-        <p>교통비</p>
-        <input
-            type="number"
-            id="transportCost"
-            placeholder="원"
-        >
-
-        <p>식비</p>
-        <input
-            type="number"
-            id="foodCost"
-            placeholder="원"
-        >
-
-        <p>관광/쇼핑비</p>
-        <input
-            type="number"
-            id="etcCost"
-            placeholder="원"
-        >
-
-
-        <!-- 사용자가 직접 추가하는 비용 -->
-        <div id="extraCosts"></div>
-
-        <button id="addCostButton">
-            + 비용 항목 추가
-        </button>
-
-
-        <!-- 여행 인원 -->
-        <p>여행 인원</p>
-
-        <input
-            type="number"
-            id="peopleCount"
-            placeholder="명"
-            min="1"
-        >
-
-
-        <!-- 예산 계산 -->
-        <button id="calculateBudgetButton">
-            총 예산 계산하기
-        </button>
-
-        <p id="budgetResult"></p>
-
-    </main>
-
-
-    <script src="script.js"></script>
-
+  <footer>
+    <span>TRIP PLAN.</span>
+    <p>Make your own journey.</p>
+  </footer>
 </body>
-
 </html>
